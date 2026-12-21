@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
+import { SoundToggle } from "./sound";
 import { PillLink } from "./ui";
 
 export function Header() {
@@ -51,7 +52,7 @@ export function Header() {
             <span className="block text-sm text-mist">AI Engineer, Mumbai</span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <nav className="ml-auto hidden items-center gap-8 md:flex" aria-label="Main">
           {nav.slice(0, 3).map((n) => (
             <Link key={n.href} href={n.href} className="group relative py-3">
               {n.label}
@@ -60,9 +61,10 @@ export function Header() {
           ))}
           <PillLink href="/#contact">Let&apos;s talk</PillLink>
         </nav>
+        <div className="ml-auto md:ml-4"><SoundToggle /></div>
         <button
           type="button"
-          className="relative size-12 rounded-full border border-line md:hidden"
+          className="relative ml-2 size-12 rounded-full border border-line md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}

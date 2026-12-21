@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useSpring } from "motion/react";
+import { motion, useReducedMotion, useSpring } from "motion/react";
 import { useState, type ReactNode } from "react";
 import { Arrow } from "./ui";
 
@@ -12,16 +12,23 @@ export function WorkCard({ href, type, title, line, children }: Props) {
   const [on, setOn] = useState(false);
   const x = useSpring(0, { stiffness: 260, damping: 26 });
   const y = useSpring(0, { stiffness: 260, damping: 26 });
+  const rotateX = useSpring(0, { stiffness: 160, damping: 20 });
+  const rotateY = useSpring(0, { stiffness: 160, damping: 20 });
+  const reduce = useReducedMotion();
 
   return (
     <Link
       href={href}
-      className="group relative block rounded-card border border-line bg-panel p-3 transition-colors duration-300 hover:border-mist/60 sm:p-6"
+      className="group relative block rounded-card [perspective:1100px]"
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return;
         const r = e.currentTarget.getBoundingClientRect();
         const px = e.clientX - r.left;
         const py = e.clientY - r.top;
+        if (!reduce) {
+          rotateY.set((px / r.width - 0.5) * 9);
+          rotateX.set((0.5 - py / r.height) * 9);
+        }
         if (on) {
           x.set(px);
           y.set(py);
@@ -31,8 +38,16 @@ export function WorkCard({ href, type, title, line, children }: Props) {
           setOn(true);
         }
       }}
-      onPointerLeave={() => setOn(false)}
+      onPointerLeave={() => {
+        setOn(false);
+        rotateX.set(0);
+        rotateY.set(0);
+      }}
     >
+      <motion.div
+        className="rounded-card border border-line bg-panel p-3 transition-colors duration-300 group-hover:border-mist/60 sm:p-6"
+        style={{ rotateX, rotateY }}
+      >
       <div className="relative aspect-[5/3] overflow-hidden rounded-2xl bg-ink">
         <div className="relative size-full transition-[scale] duration-700 ease-out-quint group-hover:scale-[1.04]">{children}</div>
       </div>
@@ -46,6 +61,7 @@ export function WorkCard({ href, type, title, line, children }: Props) {
           <Arrow />
         </span>
       </div>
+      </motion.div>
       <motion.span className="pointer-events-none absolute top-0 left-0 z-10 hidden md:block" style={{ x, y }} aria-hidden>
         <motion.span
           className="-mt-12 -ml-12 grid size-24 place-items-center rounded-full bg-sun text-ink"

@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { ProjectVisual } from "@/components/art";
 import { Reveal, Title } from "@/components/motion";
 import { Arrow, PillLink } from "@/components/ui";
+import { JsonLd } from "@/components/faq";
 import { projects } from "@/lib/projects";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: `${p.title}: ${p.type}`, description: p.line, alternates: { canonical: `/work/${slug}` } };
+  return pageMeta({ title: `${p.title}: ${p.type}`, description: `${p.line} ${p.intro}`.slice(0, 155).replace(/\s\S*$/, "") + "…", path: `/work/${slug}`, image: `/og/${slug}.jpg` });
 }
 
 export default async function CaseStudy({ params }: Props) {
@@ -27,8 +30,22 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <article className="pt-32 sm:pt-44">
+      <JsonLd
+        graph={[
+          {
+            "@type": "CreativeWork",
+            name: p.title,
+            description: p.line,
+            url: `${site.url}/work/${slug}`,
+            image: `${site.url}/og/${slug}.jpg`,
+            contributor: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name },
+            ...(p.url && { sameAs: p.url }),
+          },
+          breadcrumbs([{ name: "Work", path: "/work" }, { name: p.title, path: `/work/${slug}` }]),
+        ]}
+      />
       <header className="shell">
-        <h1 className="text-display leading-none font-bold tracking-[-0.045em]">{p.title}</h1>
+        <h1 className="text-display leading-none font-bold tracking-[-0.035em]">{p.title}</h1>
         <div className="mt-8 grid gap-8 md:grid-cols-[1.4fr_0.6fr] md:items-end md:gap-16">
           <p className="max-w-2xl text-xl leading-relaxed text-mist sm:text-2xl sm:leading-relaxed">{p.intro}</p>
           <dl className="grid gap-4 border-l-2 border-sun pl-5">

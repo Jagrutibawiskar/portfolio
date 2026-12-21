@@ -33,7 +33,7 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
 export function Title({ children, className = "" }: { children: string; className?: string }) {
   return (
     <motion.h2
-      className={`text-title leading-[1.08] font-medium tracking-[-0.03em] ${className}`}
+      className={`text-title leading-[1.08] font-medium tracking-[-0.025em] ${className}`}
       initial="down"
       whileInView="up"
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}

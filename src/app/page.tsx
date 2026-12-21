@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ProjectVisual } from "@/components/art";
 import { Audience } from "@/components/audience";
 import { Contact } from "@/components/contact";
+import { Faq, faqSchema, JsonLd } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { PhotoReveal, Reveal, Title } from "@/components/motion";
 import { Credentials, Ribbon, Timeline } from "@/components/scroll-pieces";
@@ -9,6 +10,8 @@ import { Services } from "@/components/services";
 import { Arrow, PillLink, TechIcon } from "@/components/ui";
 import { WorkCard } from "@/components/work-card";
 import { projects } from "@/lib/projects";
+import { pageMeta } from "@/lib/seo";
+import { services } from "@/lib/services";
 import { faqs, repos, site, skills } from "@/lib/site";
 import { tech } from "@/lib/tech";
 
@@ -18,36 +21,52 @@ const steps = [
   { title: "Hand over", text: "I deploy it, walk you through it, and leave you with the code and what you need to run it." },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${site.url}/#person`,
-      name: site.name,
-      jobTitle: site.role,
-      url: site.url,
-      image: `${site.url}/jagruti.jpg`,
-      email: `mailto:${site.email}`,
-      description: site.description,
-      address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
-      worksFor: { "@type": "Organization", name: "Cegura Technologies", url: "https://cegura.com" },
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Mumbai University" },
-      sameAs: [site.linkedin, site.github],
-      knowsAbout: ["Voice AI", "AI chatbots", "Workflow automation", "FastAPI", "Next.js", "SEO", "AEO"],
-    },
-    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, author: { "@id": `${site.url}/#person` } },
-    {
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-    },
-  ],
-};
+export const metadata = pageMeta({
+  title: `${site.name} | AI Engineer for voice agents and automation`,
+  description: site.description,
+  path: "/",
+  image: "/og/home.jpg",
+  absolute: true,
+});
+
+// General questions first, then the ones about each service.
+const allFaqs = [...faqs, ...services.flatMap((s) => s.faqs)];
+
+const graph = [
+  {
+    "@type": "ProfilePage",
+    "@id": `${site.url}/#page`,
+    url: site.url,
+    name: `${site.name}, ${site.role}`,
+    mainEntity: { "@id": `${site.url}/#person` },
+  },
+  {
+    "@type": "Person",
+    "@id": `${site.url}/#person`,
+    name: site.name,
+    jobTitle: site.role,
+    url: site.url,
+    image: `${site.url}/jagruti.jpg`,
+    email: `mailto:${site.email}`,
+    description: site.description,
+    address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
+    worksFor: { "@type": "Organization", name: "Cegura Technologies", url: "https://cegura.com" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Mumbai University" },
+    sameAs: [site.linkedin, site.github],
+    knowsAbout: ["Voice AI", "AI chatbots", "Workflow automation", "FastAPI", "Next.js", "SEO", "AEO", "GEO"],
+    makesOffer: services.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: s.name, description: s.answer, url: `${site.url}/#services`, areaServed: ["India", "United Kingdom", "United States"] },
+    })),
+  },
+  { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, publisher: { "@id": `${site.url}/#person` } },
+  faqSchema(allFaqs),
+];
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd graph={graph} />
       <Hero tech={tech} />
 
       <section aria-label="Tools I use" className="group overflow-hidden fade-x py-16 sm:py-24">
@@ -173,20 +192,7 @@ export default function Home() {
 
       <section className="shell section-gap grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
         <Title>Questions people ask</Title>
-        <div className="border-t border-line">
-          {faqs.map((f) => (
-            <details key={f.q} name="faq" className="group border-b border-line">
-              <summary className="flex min-h-16 items-center justify-between gap-6 py-5 text-xl font-medium transition-colors duration-300 hover:text-sun">
-                {f.q}
-                <span className="relative size-5 shrink-0 text-sun" aria-hidden>
-                  <span className="absolute top-1/2 h-0.5 w-5 -translate-y-1/2 bg-current" />
-                  <span className="absolute top-1/2 h-0.5 w-5 -translate-y-1/2 rotate-90 bg-current transition-[rotate] duration-300 group-open:rotate-0" />
-                </span>
-              </summary>
-              <p className="max-w-2xl pb-6 leading-relaxed text-mist">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <Faq items={allFaqs} />
       </section>
 
       <Ribbon />

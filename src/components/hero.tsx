@@ -5,6 +5,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { useRef } from "react";
 import type { Tech } from "@/lib/tech";
 import { PillLink, TechIcon } from "./ui";
+import { VoiceSphere } from "./voice-sphere";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const spring = { stiffness: 90, damping: 18 };
@@ -19,7 +20,7 @@ function Orbit({ items, size, reverse }: { items: Tech[]; size: string; reverse?
   const unspin = reverse ? "animate-orbit" : "animate-orbit-back";
   return (
     <div className="absolute top-0 left-1/2 -translate-1/2" style={{ width: size, height: size }}>
-      <div className={`size-full rounded-full border border-line/70 ${spin}`}>
+      <div className={`size-full rounded-full border border-line/50 ${spin}`}>
         {items.map((t, i) => {
           const a = (i / items.length) * Math.PI * 2;
           return (
@@ -66,7 +67,7 @@ export function Hero({ tech }: { tech: Tech[] }) {
       }}
     >
       <div className="shell relative z-10 text-center">
-        <h1 className="text-display leading-[0.98] font-bold tracking-[-0.045em]">
+        <h1 className="text-display leading-[1] font-bold tracking-[-0.035em]">
           {lines.map((line, i) => (
             <span key={line} className="-mb-[0.16em] block overflow-hidden pb-[0.2em]">
               <motion.span
@@ -92,16 +93,10 @@ export function Hero({ tech }: { tech: Tech[] }) {
       </div>
 
       <div className="relative mx-auto mt-6 h-[25rem] max-w-7xl sm:mt-4 sm:h-[34rem]" style={{ perspective: 1200 }}>
-        {/* Voice rings and tools orbit behind the portrait */}
+        {/* The voice sphere and tools sit behind the portrait */}
         <motion.div className="absolute inset-x-0 top-[62%] h-0" style={{ y: ringY, x: ringShift }} aria-hidden>
           <motion.div initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, ease, delay: 0.3 }}>
-            {[0, 2, 4].map((d) => (
-              <span
-                key={d}
-                className="absolute -top-[21rem] left-1/2 -ml-[21rem] size-[42rem] animate-ripple rounded-full border border-sun/50 motion-reduce:opacity-0"
-                style={{ animationDelay: `-${d}s` }}
-              />
-            ))}
+            <VoiceSphere className="absolute top-0 left-1/2 size-[clamp(27rem,62vw,44rem)] -translate-1/2" />
             <Orbit items={tech.slice(0, 5)} size="clamp(20rem, 42vw, 30rem)" />
             <Orbit items={tech.slice(5, 11)} size="clamp(29rem, 60vw, 40rem)" reverse />
           </motion.div>

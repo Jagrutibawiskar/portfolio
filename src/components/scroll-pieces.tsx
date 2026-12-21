@@ -17,8 +17,8 @@ export function Timeline() {
         <motion.li
           key={j.org}
           className="relative pb-14 last:pb-0"
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px 0px -15% 0px" }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >

@@ -14,6 +14,8 @@ npm run build    # production check
 | --- | --- |
 | Contact details, jobs, skills, credentials, FAQ | `src/lib/site.ts` |
 | Projects and case studies | `src/lib/projects.ts` |
+| Service details and their questions | `src/lib/services.ts` |
+| Share preview images | `public/og/` |
 | Colours and font sizes | `src/app/globals.css` |
 | Project screenshots | `public/work/` |
 | Résumé | `public/Jagruti-Bawiskar-Resume.pdf` |
@@ -27,6 +29,8 @@ npm run build    # production check
 
 ## After launch
 
-1. Add the site to Google Search Console and submit `/sitemap.xml`.
-2. Do the same in Bing Webmaster Tools.
-3. Add the link to LinkedIn, the GitHub profile and the résumé.
+1. In Google Search Console choose Add property > URL prefix, enter the live address, and pick HTML tag. Copy only the `content` value.
+2. In Vercel, add it as `GOOGLE_SITE_VERIFICATION` under Settings > Environment Variables, then redeploy.
+3. Press Verify in Search Console, submit `sitemap.xml`, and request indexing for the home page.
+4. Do the same in Bing Webmaster Tools with `BING_SITE_VERIFICATION`.
+5. Add the link to LinkedIn, the GitHub profile, the résumé and AstroVeda's footer.

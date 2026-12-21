@@ -10,11 +10,15 @@ const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | AI Engineer for voice agents and automation`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | ${site.role}`, template: `%s | ${site.name}` },
   description: site.description,
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: site.name, locale: "en_IN", url: "/" },
-  twitter: { card: "summary_large_image" },
+  authors: [{ name: site.name, url: site.url }],
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
+  // Paste the codes from Search Console and Bing into Vercel's environment variables.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#06121f" };

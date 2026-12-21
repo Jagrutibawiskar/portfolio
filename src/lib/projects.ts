@@ -24,7 +24,7 @@ export const projects: Project[] = [
     line: "A live platform where AI answers calls, WhatsApp and email for UK businesses.",
     context: "Cegura Technologies",
     url: "https://neurova.tech",
-    image: "/work/neurova.jpg",
+    image: "/work/neurova.webp",
     featured: true,
     intro:
       "Businesses lose customers when nobody picks up. Neurova answers instead, holds a natural conversation, and passes the caller to a person when one is needed. I worked on it end to end, from the interface to production.",
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     line: "Hiring, onboarding, training, HRMS and Indian payroll in one place.",
     context: "Cegura Technologies",
     url: "https://neurovapeople.com",
-    image: "/work/people.jpg",
+    image: "/work/people.webp",
     featured: true,
     intro:
       "An HR team usually needs a separate tool for each stage of someone's job. Neurova People covers the whole path, from the first screening call to the final payslip, in seven modules.",
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     line: "Vedic birth charts and an AI chat that answers from your own chart.",
     context: "Independent product",
     url: "https://www.astroveda.co.in",
-    image: "/work/astroveda.jpg",
+    image: "/work/astroveda.webp",
     featured: true,
     intro:
       "AstroVeda is mine from end to end: the astronomy maths, the AI, the payments and the marketing. Someone enters their birth details, gets a Kundali, and asks questions that are answered from that chart.",
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     line: "A company site built to be found by search engines and AI assistants.",
     context: "Cegura Technologies",
     url: "https://cegura.com",
-    image: "/work/cegura.jpg",
+    image: "/work/cegura.webp",
     featured: true,
     intro:
       "Cegura sells customer operations and AI services to companies in India and London. I designed its website, and did the search work that helps the right people reach it.",

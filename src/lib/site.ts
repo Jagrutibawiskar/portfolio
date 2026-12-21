@@ -103,4 +103,10 @@ export const faqs = [
   { q: "Do you work with clients outside India?", a: "Yes. I've freelanced since 2023 for clients in the US and UK, and I work remotely." },
   { q: "Can you build the whole product, or only the AI part?", a: "The whole product. AstroVeda, for example, has a calculation engine, AI chat, sign-up, wallet billing, Razorpay payments and SEO content, and I run it myself." },
   { q: "Do you handle SEO and marketing too?", a: "Yes. I did the SEO and AEO for the Cegura website, and I manage AstroVeda's English and Hindi SEO content and its Instagram, YouTube, X and Facebook channels. AEO means structuring pages so AI assistants can quote them." },
+  { q: "Are you open to a full-time role?", a: "Yes, I'm happy to talk about AI engineering and Python backend roles. My résumé is on this page, and WhatsApp or email is the fastest way to reach me." },
+  { q: "How do you price a freelance project?", a: "It depends on the scope, so I don't publish a fixed price. Tell me the problem and what you'd like at the end, and I'll reply with a written scope and a quote before any work starts." },
+  { q: "How long does a project take?", a: "A single automation takes much less time than a full product with payments and sign-up. You get a timeline with the written scope, split into stages so you can see progress." },
+  { q: "Which languages and tools do you work with?", a: "Python with FastAPI or Django for backends, Next.js and React for interfaces, n8n for automation, and PostgreSQL, MySQL, SQL Server or MongoDB for data." },
+  { q: "Can you add AI to software we already use?", a: "Yes, if the software has an API or a database we can connect to. A chatbot, voice agent or automation can usually sit beside your current system without replacing it." },
+  { q: "Who owns the code when it's finished?", a: "You do. I hand over the code and walk you through how to run it. We put ownership in writing before starting." },
 ];

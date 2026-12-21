@@ -16,7 +16,6 @@
   --animate-marquee: marquee 45s linear infinite;
   --animate-orbit: orbit 70s linear infinite;
   --animate-orbit-back: orbit 70s linear infinite reverse;
-  --animate-ripple: ripple 6s linear infinite;
   --animate-bar: bar 1.4s ease-in-out infinite alternate;
 
   @keyframes marquee {
@@ -24,10 +23,6 @@
   }
   @keyframes orbit {
     to { rotate: 360deg; }
-  }
-  @keyframes ripple {
-    from { transform: scale(0.35); opacity: 0.7; }
-    to { transform: scale(1); opacity: 0; }
   }
   @keyframes bar {
     from { transform: scaleY(0.18); }
@@ -39,6 +34,7 @@
   html {
     background: var(--color-ink);
     color: var(--color-paper);
+    overflow-x: clip;
     scroll-padding-top: 5rem;
   }
   body {
