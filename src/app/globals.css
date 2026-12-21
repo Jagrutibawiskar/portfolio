@@ -59,7 +59,7 @@
 }
 
 @utility section-gap {
-  padding-block: clamp(4.5rem, 10vw, 9rem);
+  padding-block: clamp(2.75rem, 5vw, 4.75rem);
 }
 
 @utility fade-x {

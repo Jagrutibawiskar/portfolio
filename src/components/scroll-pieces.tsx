@@ -16,7 +16,7 @@ export function Timeline() {
       {jobs.map((j) => (
         <motion.li
           key={j.org}
-          className="relative pb-14 last:pb-0"
+          className="relative pb-10 last:pb-0"
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px 0px -15% 0px" }}

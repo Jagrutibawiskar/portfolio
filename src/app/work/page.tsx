@@ -13,9 +13,9 @@ export const metadata = pageMeta({
 
 export default function Work() {
   return (
-    <div className="shell pt-32 pb-24 sm:pt-44">
+    <div className="shell pt-28 pb-16 sm:pt-36">
       <h1 className="max-w-4xl text-display leading-none font-bold tracking-[-0.035em]">All projects</h1>
-      <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2">
+      <div className="mt-8 grid gap-5 sm:mt-10 md:grid-cols-2">
         {projects.map((p, i) => (
           <Reveal key={p.slug} delay={(i % 2) * 0.1}>
             <WorkCard href={`/work/${p.slug}`} type={p.type} title={p.title} line={p.line}>

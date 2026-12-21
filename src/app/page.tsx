@@ -69,7 +69,7 @@ export default function Home() {
       <JsonLd graph={graph} />
       <Hero tech={tech} />
 
-      <section aria-label="Tools I use" className="group overflow-hidden fade-x py-16 sm:py-24">
+      <section aria-label="Tools I use" className="group overflow-hidden fade-x py-10 sm:py-14">
         <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
           {[0, 1].map((copy) => (
             <ul key={copy} className="flex shrink-0" aria-hidden={copy === 1}>
@@ -84,7 +84,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell grid items-start gap-12 pb-12 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <section className="shell grid items-start gap-10 pb-4 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <PhotoReveal className="aspect-[4/5] w-full max-md:hidden">
           <Image src="/jagruti.jpg" alt="Portrait of Jagruti Bawiskar" fill sizes="(min-width: 768px) 38vw, 90vw" className="object-cover" />
         </PhotoReveal>
@@ -96,7 +96,7 @@ export default function Home() {
 
       <section id="work" className="shell section-gap">
         <Title className="mx-auto max-w-3xl text-center">Products I&apos;ve built and shipped</Title>
-        <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2">
+        <div className="mt-8 grid gap-5 sm:mt-10 md:grid-cols-2">
           {projects.filter((p) => p.featured).map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 0.1}>
               <WorkCard href={`/work/${p.slug}`} type={p.type} title={p.title} line={p.line}>
@@ -105,7 +105,7 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
-        <div className="mt-10 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <PillLink href="/work">All projects</PillLink>
         </div>
       </section>
@@ -121,12 +121,12 @@ export default function Home() {
         <Timeline />
       </section>
 
-      <section className="shell pb-12">
+      <section className="shell pb-4">
         <Title>Tools and skills</Title>
-        <dl className="mt-10 border-t border-line">
+        <dl className="mt-7 border-t border-line">
           {skills.map((s) => (
             <Reveal key={s.group}>
-              <div className="group grid gap-2 border-b border-line py-6 transition-colors duration-300 hover:bg-panel md:grid-cols-[18rem_1fr] md:gap-8 md:px-4">
+              <div className="group grid gap-2 border-b border-line py-5 transition-colors duration-300 hover:bg-panel md:grid-cols-[18rem_1fr] md:gap-8 md:px-4">
                 <dt className="text-xl font-medium transition-colors duration-300 group-hover:text-sun">{s.group}</dt>
                 <dd className="leading-relaxed text-mist">{s.items}</dd>
               </div>
@@ -137,7 +137,7 @@ export default function Home() {
 
       <section className="shell section-gap">
         <Title className="max-w-2xl">How a project with me runs</Title>
-        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
+        <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
           {steps.map((s, i) => (
             <li key={s.title}>
               <Reveal delay={i * 0.12}>
@@ -153,12 +153,12 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="pb-12">
+      <section className="pb-4">
         <div className="shell flex flex-col items-start justify-between gap-7 md:flex-row md:items-end">
           <Title>Experiments on GitHub</Title>
           <PillLink href={site.github} quiet>Open GitHub</PillLink>
         </div>
-        <div className="group mt-12 overflow-hidden">
+        <div className="group mt-8 overflow-hidden">
           <div className="flex w-max animate-marquee group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:overflow-x-auto">
             {[0, 1].map((copy) => (
               <ul key={copy} className={`flex shrink-0 ${copy ? "motion-reduce:hidden" : ""}`} aria-hidden={copy === 1}>
@@ -185,9 +185,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="overflow-hidden pt-16 sm:pt-24">
+      <section className="overflow-hidden pt-12 sm:pt-16">
         <Title className="shell text-center">Degrees, certificates and a paper</Title>
-        <div className="mx-auto mt-8 max-w-[90rem]"><Credentials /></div>
+        <div className="mx-auto mt-2 max-w-[90rem]"><Credentials /></div>
       </section>
 
       <section className="shell section-gap grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">

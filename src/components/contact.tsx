@@ -56,7 +56,7 @@ function MessageForm() {
 export function Contact() {
   const pill = "inline-flex min-h-13 items-center gap-3 rounded-full border border-paper/70 px-5 font-semibold transition-colors duration-300 hover:border-sun hover:bg-sun hover:text-ink sm:px-6";
   return (
-    <section id="contact" className="shell pt-12 pb-20 sm:pb-28">
+    <section id="contact" className="shell pt-6 pb-14 sm:pb-18">
       <Reveal className="relative mx-auto w-fit text-center">
         <h2 className="text-[clamp(3.2rem,12.5vw,11rem)] leading-[0.88] font-bold tracking-[-0.05em] uppercase">
           Let&apos;s work<br />together
@@ -72,11 +72,11 @@ export function Contact() {
           </a>
         </Magnetic>
       </Reveal>
-      <Reveal className="mt-34 flex flex-wrap justify-center gap-3 sm:mt-10" delay={0.1}>
+      <Reveal className="mt-34 flex flex-wrap justify-center gap-3 sm:mt-8" delay={0.1}>
         <a href={`mailto:${site.email}`} className={pill}><Mail className="size-5 shrink-0" aria-hidden />{site.email}</a>
         <a href={whatsappLink("Hi Jagruti, ")} target="_blank" rel="noreferrer" className={pill}><MessageCircle className="size-5 shrink-0" aria-hidden />{site.phone}</a>
       </Reveal>
-      <Reveal className="mx-auto mt-14 max-w-3xl">
+      <Reveal className="mx-auto mt-10 max-w-3xl">
         <MessageForm />
       </Reveal>
     </section>

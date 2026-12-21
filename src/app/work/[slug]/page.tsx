@@ -29,7 +29,7 @@ export default async function CaseStudy({ params }: Props) {
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="pt-32 sm:pt-44">
+    <article className="pt-28 sm:pt-36">
       <JsonLd
         graph={[
           {
@@ -56,7 +56,7 @@ export default async function CaseStudy({ params }: Props) {
         {p.url && <div className="mt-9"><PillLink href={p.url}>Visit live site</PillLink></div>}
       </header>
 
-      <Reveal className="shell mt-14">
+      <Reveal className="shell mt-10">
         <div className="rounded-card border border-line bg-panel p-3 sm:p-6">
           <div className={`relative overflow-hidden rounded-2xl bg-ink ${p.image ? "aspect-[3/2]" : "aspect-[5/3] sm:aspect-[2/1]"}`}>
             <ProjectVisual project={p} sizes="(min-width: 1312px) 1200px, 94vw" preload />
@@ -93,8 +93,8 @@ export default async function CaseStudy({ params }: Props) {
         <p className="mt-10 max-w-3xl leading-relaxed text-mist"><span className="text-paper">Worked with: </span>{p.stack.join(", ")}.</p>
       </section>
 
-      <Link href={`/work/${next.slug}`} className="group mt-24 block border-t border-line transition-colors duration-500 hover:bg-sun hover:text-ink sm:mt-32">
-        <span className="shell flex items-center justify-between gap-6 py-14 sm:py-20">
+      <Link href={`/work/${next.slug}`} className="group mt-14 block border-t border-line transition-colors duration-500 hover:bg-sun hover:text-ink sm:mt-18">
+        <span className="shell flex items-center justify-between gap-6 py-10 sm:py-14">
           <span>
             <span className="block text-mist transition-colors duration-500 group-hover:text-ink">Next project</span>
             <span className="mt-2 block text-title leading-tight font-medium tracking-[-0.03em]">{next.title}</span>

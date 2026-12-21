@@ -28,7 +28,7 @@ export function Footer() {
   const link = "inline-flex min-h-11 items-center text-mist underline-offset-4 transition-colors hover:text-sun hover:underline";
   return (
     <footer className="border-t border-line bg-panel">
-      <div className="shell grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.5fr_1fr]">
+      <div className="shell grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.5fr_1fr]">
         <Share />
         <div className="grid grid-cols-2 gap-8">
           <nav aria-label="Footer">
